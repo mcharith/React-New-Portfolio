@@ -1,158 +1,186 @@
-import watchStoreImg from "../assets/projects/watch-store.png";
-import wineStoreImg from "../assets/projects/wine-store-management.png";
-import onlineBusImg from "../assets/projects/online-bus-seat-reservation.png";
-import utaxImg from "../assets/projects/utax-cover.png";
-import libraryImg from "../assets/projects/library-management-system.png";
-import expensio from "../assets/projects/expensio.png";
-import {ArrowRight, ExternalLink, Github} from "lucide-react";
+import {useState} from "react";
+import {ArrowRight, ExternalLink} from "lucide-react";
+import {FaGithub} from "react-icons/fa";
+import watchStoreImg from "@/assets/projects/watch-store.webp";
+import wineStoreImg from "@/assets/projects/wine-store-management.webp";
+import onlineBusImg from "@/assets/projects/online-bus-seat-reservation.webp";
+import utaxImg from "@/assets/projects/utax-cover.webp";
+import libraryImg from "@/assets/projects/library-management-system.webp";
+import expensio from "@/assets/projects/expensio.webp";
+import {SectionHeading} from "@/component/SectionHeading.jsx";
+import {Reveal} from "@/component/Reveal.jsx";
+import {PROFILE} from "@/lib/constants.js";
 
+// Leave demoUrl / githubUrl empty to hide that link on the card.
 const projects = [
     {
-        id: 1,
-        title: 'Wine Store Management System',
-        description:"I created a Wine Store Management System using Java (JavaFX) for the frontend and MySQL as the\n" +
-            "database. The system allows store owners to manage inventory, track sales, handle customer details, and\n" +
-            "generate reports efficiently.With its intuitive interface and reliable backend, the application streamlines\n" +
-            "daily operations and improves overall store management.",
-        image: wineStoreImg,
-        tags:["Java","MySQL"],
-        demoUrl:"#",
-        githubUrl:"#",
-    },
-    {
-        id: 2,
-        title: 'Online Watch Store Web Application',
-        description:"I developed an Online Clock Store E-commerce Web Application using JSP (JavaServer Pages) " +
-            "for the frontend and backend integration. The system allows users to browse clocks, add products to " +
-            "the cart, place orders, and manage their accounts seamlessly. Key features include product management, " +
-            "secure user authentication, and order tracking.",
-        image: watchStoreImg,
-        tags:["Java","MySQL"],
-        demoUrl:"#",
-        githubUrl:"#",
-    },
-    {
-        id: 3,
-        title: 'Online Bus Reservation Web Application',
-        description:"I developed an Online Bus Seat Reservation Web Application using Spring Boot for the backend and\n" +
-            "MySQL as the database. The system enables passengers to search for buses, reserve seats, and generate\n" +
-            "e-tickets instantly after booking. It also includes a reminder feature that notifies passengers about their\n" +
-            "upcoming trips.",
-        image: onlineBusImg,
-        tags:["Spring-Boot","JWT","MySQL"],
-        demoUrl:"#",
-        githubUrl:"#",
-    },
-    {
-        id: 4,
-        title: 'Library Management System',
-        description:"Efficiently manage books, readers, and borrowing records. The system allows librarians to add,\n" +
-            " and delete books, while users can browse available books, borrow them, and track their return\n" +
-            "status. Key features include real-time book availability updates, user authentication, and an intuitive\n" +
-            "interface for administrators.By leveraging React for the frontend and Node.js with\n" +
-            "Express.js for the backend, connected to MongoDB for data storage, the system provides a seamless,\n" +
-            "responsive, and scalable solution for modern library operations.",
-        image: libraryImg,
-        tags:["MERN","JWT"],
-        demoUrl:"#",
-        githubUrl:"#",
-    },
-    {
         id: 5,
-        title: 'Simplify Tax Assistant System',
-        description:"As part of my team project U-Tax, developed for the Circle Edge competition, we built a tax management\n" +
-            "solution using the MERN stack (MongoDB, Express.js, React, Node.js). The system was designed to help Sri\n" +
-            "Lankan taxpayers easily calculate and manage their taxes through a user-friendly interface and secure\n" +
-            "backend. This collaborative project showcased our ability to apply modern technologies in solving real-world problems, and our team was awarded Second Place 🥈 in the competition.",
+        title: "Simplify Tax Assistant System",
+        badge: "🥈 2nd Place · Circle Edge",
+        description:
+            "As part of my team project U-Tax, developed for the Circle Edge competition, we built a tax management solution using the MERN stack (MongoDB, Express.js, React, Node.js). The system helps Sri Lankan taxpayers easily calculate and manage their taxes through a user-friendly interface and secure backend. This collaborative project showcased our ability to apply modern technologies to real-world problems, and our team was awarded Second Place in the competition.",
         image: utaxImg,
-        tags:["MERN","OCR","JWT"],
-        demoUrl:"https://urtaxcalculater.vercel.app",
-        githubUrl:"#",
+        tags: ["MERN", "OCR", "JWT"],
+        demoUrl: "https://urtaxcalculater.vercel.app",
+        githubUrl: "",
     },
     {
         id: 6,
-        title: 'Expenses Tracker App',
-        description:"Developed a cross-platform mobile application using React Native, Firebase, and CSS to help users " +
-            "efficiently manage their personal finances. The app allows users to securely create accounts and log in " +
-            "through Firebase Authentication, add and categorize expenses, and view their spending habits through " +
-            "interactive bar graphs and charts. It also provides an automatically generated monthly summary, financial" +
-            "patterns and helping them make informed budgeting decisions. " +
-            "The application features real-time data synchronization using Firebase Firestore, a clean and responsive " +
-            "user interface.",
+        title: "Expenses Tracker App",
+        description:
+            "A cross-platform mobile application built with React Native, Firebase and CSS to help users manage their personal finances. Users can securely sign up and log in through Firebase Authentication, add and categorize expenses, and view their spending habits through interactive bar graphs and charts. It also generates a monthly summary that highlights financial patterns to support informed budgeting decisions, with real-time data sync via Firebase Firestore and a clean, responsive UI.",
         image: expensio,
-        tags:["React Native","Firebase","CSS"],
-        demoUrl:"https://urtaxcalculater.vercel.app",
-        githubUrl:"#",
-    }
-]
+        tags: ["React Native", "Firebase", "CSS"],
+        demoUrl: "",
+        githubUrl: "",
+    },
+    {
+        id: 4,
+        title: "Library Management System",
+        description:
+            "Efficiently manage books, readers, and borrowing records. Librarians can add and delete books, while users can browse available books, borrow them, and track their return status. Key features include real-time availability updates, user authentication, and an intuitive admin interface. Built with React on the frontend and Node.js with Express.js on the backend, connected to MongoDB, it provides a seamless, responsive, and scalable solution for modern library operations.",
+        image: libraryImg,
+        tags: ["MERN", "JWT"],
+        demoUrl: "",
+        githubUrl: "",
+    },
+    {
+        id: 3,
+        title: "Online Bus Reservation Web Application",
+        description:
+            "An online bus seat reservation web application using Spring Boot for the backend and MySQL as the database. Passengers can search for buses, reserve seats, and receive e-tickets instantly after booking. It also includes a reminder feature that notifies passengers about their upcoming trips.",
+        image: onlineBusImg,
+        tags: ["Spring Boot", "JWT", "MySQL"],
+        demoUrl: "",
+        githubUrl: "",
+    },
+    {
+        id: 2,
+        title: "Online Watch Store Web Application",
+        description:
+            "An e-commerce web application built with JSP (JavaServer Pages) for frontend and backend integration. Users can browse watches, add products to the cart, place orders, and manage their accounts seamlessly. Key features include product management, secure user authentication, and order tracking.",
+        image: watchStoreImg,
+        tags: ["Java", "JSP", "MySQL"],
+        demoUrl: "",
+        githubUrl: "",
+    },
+    {
+        id: 1,
+        title: "Wine Store Management System",
+        description:
+            "A desktop Wine Store Management System using Java (JavaFX) for the frontend and MySQL as the database. Store owners can manage inventory, track sales, handle customer details, and generate reports efficiently. Its intuitive interface and reliable backend streamline daily operations and improve overall store management.",
+        image: wineStoreImg,
+        tags: ["Java", "JavaFX", "MySQL"],
+        demoUrl: "",
+        githubUrl: "",
+    },
+];
+
+const ProjectCard = ({project}) => {
+    const [expanded, setExpanded] = useState(false);
+    const hasLinks = project.demoUrl || project.githubUrl;
+
+    return (
+        <article className="glass-card card-hover group flex h-full flex-col overflow-hidden text-left">
+            <div className="relative aspect-video overflow-hidden bg-muted">
+                <img
+                    src={project.image}
+                    alt={`${project.title} screenshot`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-80"/>
+                {project.badge && (
+                    <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+                        {project.badge}
+                    </span>
+                )}
+            </div>
+
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <div className="mb-3 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                        <span
+                            key={tag}
+                            className="rounded-full border border-border bg-secondary px-2.5 py-0.5 text-xs font-medium text-foreground/80"
+                        >
+                            {tag}
+                        </span>
+                    ))}
+                </div>
+
+                <h3 className="text-lg sm:text-xl font-semibold leading-snug">{project.title}</h3>
+
+                <p
+                    className={`mt-2 text-sm leading-relaxed text-muted-foreground ${expanded ? "" : "line-clamp-4"}`}
+                >
+                    {project.description}
+                </p>
+                <button
+                    type="button"
+                    onClick={() => setExpanded((v) => !v)}
+                    aria-expanded={expanded}
+                    className="mt-2 self-start text-sm font-medium text-primary hover:underline underline-offset-4"
+                >
+                    {expanded ? "Show less" : "Read more"}
+                </button>
+
+                {hasLinks && (
+                    <div className="mt-auto flex items-center gap-3 pt-5">
+                        {project.demoUrl && (
+                            <a
+                                href={project.demoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-full bg-brand-gradient px-4 py-2 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+                            >
+                                <ExternalLink size={15}/> Live Demo
+                            </a>
+                        )}
+                        {project.githubUrl && (
+                            <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-semibold transition-colors hover:border-primary/50 hover:text-primary"
+                            >
+                                <FaGithub size={15}/> Code
+                            </a>
+                        )}
+                    </div>
+                )}
+            </div>
+        </article>
+    );
+};
 
 export const ProjectSection = () => {
-    return <section id="projects" className="py-24 px-4 relative">
-        <div className="container mx-auto max-w-5xl">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-                Recent <span className="bg-gradient-to-r from-[#FF5A57] via-[#E02F57] to-[#6700A3] bg-clip-text
-                    text-transparent opacity-0 animate-fade-in-delay-1"> Projects </span>
-            </h2>
+    return (
+        <section id="projects" className="relative py-24 md:py-32">
+            <div className="container mx-auto">
+                <SectionHeading
+                    eyebrow="Portfolio"
+                    title="Recent"
+                    highlight="Projects"
+                    description="A selection of projects I've built, each crafted with attention to detail, performance and user experience."
+                />
 
-            <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-                Here are some of my recent projects.Each projects was carefully crafted with attention to detail,
-                performance, and user experience.
-            </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                    {projects.map((project, i) => (
+                        <Reveal key={project.id} delay={(i % 3) * 120}>
+                            <ProjectCard project={project}/>
+                        </Reveal>
+                    ))}
+                </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {projects.map((project,key) => (
-                    <div key={key}
-                         className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover"
-                    >
-                        <div className="h-48 overflow-hidden">
-                            <img src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                        </div>
-
-                            <div className="p-6">
-                                <div className="flex flex-wrap gap-2 mb-4">
-                                    {project.tags.map(tag => (
-                                        <span className="px-2 py-1 text-xs font-medium border rounded-full bg-seondary text-secondary-foreground">{tag}</span>
-                                        ))}
-                                </div>
-
-
-                            <h3 className="text-xl font-semibold mb-1">
-                                {project.title}
-                            </h3>
-
-                                <p className="text-muted-foreground text-sm mb-4 text-justify leading-relaxed">
-                                    {project.description}
-                                </p>
-
-                            <div className="flex justify-between items-center">
-                                <div className="flex space-x-3">
-
-                                    <a href={project.demoUrl}
-                                       target="_blank"
-                                       className="text-foreground/80 hover:text-[#E02F57] transition-colors duration-300"
-                                    ><ExternalLink size={20}/></a>
-
-                                    <a href={project.githubUrl}
-                                       target="_blank"
-                                       className="text-foreground/80 hover:text-[#6700A3] transition-colors duration-300"
-                                    ><Github size={20}/></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                ))}
+                <Reveal className="mt-12 md:mt-14 flex justify-center">
+                    <a className="cosmic-button group" target="_blank" rel="noopener noreferrer" href={PROFILE.github}>
+                        <FaGithub size={18}/>
+                        Check My GitHub
+                        <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1"/>
+                    </a>
+                </Reveal>
             </div>
-
-            <div className="text-center mt-12">
-                <a
-                    className="cosmic-button w-fit flex items-center mx-auto gap-2"
-                    target="_blank"
-                    href="https://github.com/mcharith"
-                >
-                    Check My GitHub <ArrowRight size={16}/>
-                </a>
-            </div>
-
-        </div>
-    </section>
-}
+        </section>
+    );
+};
