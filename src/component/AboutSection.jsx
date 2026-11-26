@@ -1,145 +1,99 @@
-import {Briefcase, Code, User} from "lucide-react";
+import {Code2, Download, Layers, Mail, Smartphone, Trophy, FolderGit2, Award} from "lucide-react";
+import {SectionHeading} from "@/component/SectionHeading.jsx";
+import {Reveal} from "@/component/Reveal.jsx";
+import {PROFILE} from "@/lib/constants.js";
+
+const services = [
+    {
+        icon: Code2,
+        title: "Web Development",
+        description: "Creating responsive websites and applications with modern frameworks.",
+    },
+    {
+        icon: Layers,
+        title: "UI/UX Design",
+        description: "Designing intuitive user interfaces and seamless user experiences.",
+    },
+    {
+        icon: Smartphone,
+        title: "Mobile App Development",
+        description:
+            "Developing mobile applications from concept to deployment, with a focus on user experience, performance and maintainability.",
+    },
+];
+
+const highlights = [
+    {icon: FolderGit2, value: "6+", label: "Projects built"},
+    {icon: Award, value: "3", label: "Certifications"},
+    {icon: Trophy, value: "2nd", label: "Place · Circle Edge"},
+];
 
 export const AboutSection = () => {
-    return <section id="about" className="py-24 px-4 relative">
-        <div className="container mx-auto max-w-5xl">
-            <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-                About <span className="bg-gradient-to-r from-[#FF5A57] via-[#E02F57] to-[#6700A3] bg-clip-text
-                    text-transparent opacity-0 animate-fade-in-delay-1"> Me</span>
-            </h2>
+    return (
+        <section id="about" className="relative py-24 md:py-32">
+            <div className="container mx-auto">
+                <SectionHeading eyebrow="About" title="About" highlight="Me"/>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                <div className="space-y-6">
-                    <h3 className="text-2xl font-semibold">Passionate Full-Stack Developer</h3>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                    <Reveal className="space-y-6 text-center lg:text-left">
+                        <h3 className="text-2xl sm:text-3xl font-semibold">
+                            Passionate <span className="text-gradient">Full-Stack Developer</span>
+                        </h3>
 
-                    <p className="text-muted-foregrond">
-                        With over 3 years of experience in web development, I specialize in creating responsive,
-                        accessible, and performant web applications using modern technologies.
-                    </p>
+                        <p className="text-muted-foreground leading-relaxed">
+                            With over 3 years of experience in web development, I specialize in creating responsive,
+                            accessible, and performant web applications using modern technologies.
+                        </p>
 
-                    <p className="text-muted-foregrond">
-                        I'm passionate about creating elegant solutions to complex problems, and I'm constantly
-                        learning new technologies and techniques to stay at the forefront of the ever-evolving
-                        web landscape.
-                    </p>
+                        <p className="text-muted-foreground leading-relaxed">
+                            I&apos;m passionate about creating elegant solutions to complex problems, and I&apos;m
+                            constantly learning new technologies and techniques to stay at the forefront of the
+                            ever-evolving web landscape.
+                        </p>
 
-                    <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
-                        <a href="#contact" className="cosmic-button">
-                            Get In Touch
-                        </a>
-
-                        <a
-                            href="/charith-siriwardana-cv.pdf"
-                            download="Charith_CV.pdf"
-                            className="px-6 py-2 rounded-full border-[1px] border-red-400
-                            bg-gradient-to-r from-[#FF5A57] via-[#E02F57] to-[#6700A3] bg-clip-text text-transparent
-                            [border-image:linear-gradient(to right,#FF5A57,#E02F57,#6700A3)_1] transition-all duration-300
-                            hover:opacity-80 inline-block"
-                        >
-                            Download CV
-                        </a>
-                    </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-6">
-                    <div className="gradient-border p-6 card-hover">
-                        <div className="flex items-start gap-4">
-                            <div className="p-3 rounded-full bg-primary/10">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="h-6 w-6"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="url(#gradient)"
-                                >
-                                    <defs>
-                                        <linearGradient id="gradient" x1="0" y1="0" x2="1" y2="0">
-                                            <stop offset="0%" stopColor="#FF5A57" />
-                                            <stop offset="50%" stopColor="#E02F57" />
-                                            <stop offset="100%" stopColor="#6700A3" />
-                                        </linearGradient>
-                                    </defs>
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
-                                </svg>
-                            </div>
-                            <div className="text-left">
-                                <h4 className="font-semibold text-lg">Web Development</h4>
-                                <p className="text-muted-foregrond">
-                                    Creating responsive websites and applications with modern frameworks.
-                                </p>
-                            </div>
+                        <div className="grid grid-cols-3 gap-3 pt-2">
+                            {highlights.map(({icon: Icon, value, label}) => (
+                                <div key={label} className="glass-card p-3 sm:p-4 text-center">
+                                    <Icon className="mx-auto mb-2 h-5 w-5 text-primary"/>
+                                    <div className="font-display text-xl sm:text-2xl font-bold text-gradient">{value}</div>
+                                    <div className="mt-0.5 text-[11px] sm:text-xs text-muted-foreground leading-tight">{label}</div>
+                                </div>
+                            ))}
                         </div>
-                    </div>
 
-                    <div className="gradient-border p-6 card-hover">
-                        <div className="flex items-start gap-4">
-                            <div className="p-3 rounded-full bg-primary/10">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="h-6 w-6"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="url(#user-gradient)"
-                                >
-                                    <defs>
-                                        <linearGradient id="user-gradient" x1="0" y1="0" x2="1" y2="0">
-                                            <stop offset="0%" stopColor="#FF5A57" />
-                                            <stop offset="50%" stopColor="#E02F57" />
-                                            <stop offset="100%" stopColor="#6700A3" />
-                                        </linearGradient>
-                                    </defs>
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth="2"
-                                        d="M5.121 17.804A12 12 0 1118.879 6.196 12 12 0 015.12 17.804z M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                                    />
-                                </svg>
-                            </div>
-                            <div className="text-left">
-                                <h4 className="font-semibold text-lg">UI/UX Design</h4>
-                                <p className="text-muted-foregrond">
-                                    Designing intuitive user interface and seamless use experience.
-                                </p>
-                            </div>
+                        <div className="flex flex-col sm:flex-row gap-3 pt-2 justify-center lg:justify-start">
+                            <a href="#contact" className="cosmic-button">
+                                <Mail size={18}/>
+                                Get In Touch
+                            </a>
+                            <a href={PROFILE.cvUrl} download={PROFILE.cvFileName} className="outline-button">
+                                <Download size={18}/>
+                                Download CV
+                            </a>
                         </div>
-                    </div>
+                    </Reveal>
 
-                    <div className="gradient-border p-6 card-hover">
-                        <div className="flex items-start gap-4">
-                            <div className="p-3 rounded-full bg-primary/10">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="h-6 w-6"
-                                    fill="none"
-                                    viewBox="0 0 24 24"
-                                    stroke="url(#briefcase-gradient)"
-                                >
-                                    <defs>
-                                        <linearGradient id="briefcase-gradient" x1="0" y1="0" x2="1" y2="0">
-                                            <stop offset="0%" stopColor="#FF5A57" />
-                                            <stop offset="50%" stopColor="#E02F57" />
-                                            <stop offset="100%" stopColor="#6700A3" />
-                                        </linearGradient>
-                                    </defs>
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth="2"
-                                        d="M6 7V5a2 2 0 012-2h8a2 2 0 012 2v2M4 7h16v12H4z"
-                                    />
-                                </svg>
-                            </div>
-                            <div className="text-left">
-                                <h4 className="font-semibold text-lg">Mobile App Development</h4>
-                                <p className="text-muted-foregrond">
-                                    Developing innovative mobile applications from concept to deployment, ensuring seamless user experience, performance, and maintainability.
-                                </p>
-                            </div>
-                        </div>
+                    <div className="grid grid-cols-1 gap-4 sm:gap-5">
+                        {services.map(({icon: Icon, title, description}, i) => (
+                            <Reveal key={title} delay={i * 120}>
+                                <div className="glass-card card-hover group p-5 sm:p-6">
+                                    <div className="flex items-start gap-4 text-left">
+                                        <span className="icon-badge h-12 w-12 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                                            <Icon size={22}/>
+                                        </span>
+                                        <div>
+                                            <h4 className="text-lg font-semibold">{title}</h4>
+                                            <p className="mt-1 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                                                {description}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </Reveal>
+                        ))}
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-}
+        </section>
+    );
+};
