@@ -1,62 +1,51 @@
-import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
-import { cn } from "@/lib/util.js";
+import {useState} from "react";
+import {Moon, Sun} from "lucide-react";
+import {cn} from "@/lib/util.js";
 
-export const ThemeToggle = ({ className }) => {
-    const [isDarkMode, setIsDarkMode] = useState(false);
+// index.html applies the saved/system theme before React mounts,
+// so we read the current state straight from the <html> class.
+const getIsDark = () =>
+    typeof document !== "undefined" && document.documentElement.classList.contains("dark");
 
-    useEffect(() => {
-        const storedTheme = localStorage.getItem("theme");
-        if (storedTheme === "dark") {
-            setIsDarkMode(true);
-            document.documentElement.classList.add("dark");
-        } else {
-            localStorage.setItem("theme", "light");
-            setIsDarkMode(false);
-        }
-    }, []);
+export const ThemeToggle = ({className}) => {
+    const [isDarkMode, setIsDarkMode] = useState(getIsDark);
 
     const toggleTheme = () => {
-        if (isDarkMode) {
-            document.documentElement.classList.remove("dark");
-            localStorage.setItem("theme", "light");
-            setIsDarkMode(false);
-        } else {
-            document.documentElement.classList.add("dark");
-            localStorage.setItem("theme", "dark");
-            setIsDarkMode(true);
+        const next = !isDarkMode;
+        document.documentElement.classList.toggle("dark", next);
+        try {
+            localStorage.setItem("theme", next ? "dark" : "light");
+        } catch {
+            /* storage unavailable (private mode) */
         }
+        setIsDarkMode(next);
     };
 
     return (
         <button
+            type="button"
             onClick={toggleTheme}
+            aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDarkMode ? "Light mode" : "Dark mode"}
             className={cn(
-                "flex items-center p-1 rounded-full transition-all duration-500",
-                "backdrop-blur-md border border-white/20 shadow-lg",
-                "w-20 h-9 sm:w-18 sm:h-9",
-                isDarkMode
-                    ? "bg-gradient-to-r from-[#141E30]/90 to-[#243B55]/90"
-                    : "bg-gradient-to-r from-[#f5bcca]/80 to-[#f6e6ff]/80",
-                className // allow extra classes from parent
+                "relative inline-flex h-10 w-10 items-center justify-center rounded-full",
+                "border border-border bg-card/70 backdrop-blur-md text-foreground",
+                "transition-all duration-300 hover:border-primary/50 hover:text-primary",
+                className
             )}
         >
-      <span
-          className={cn(
-              "flex items-center justify-center rounded-full shadow-md transition-all duration-500",
-              "w-7 h-7 sm:w-8 sm:h-8",
-              "backdrop-blur-md",
-              isDarkMode
-                  ? "translate-x-7 sm:translate-x-8 bg-gradient-to-r from-yellow-400 to-yellow-300"
-                  : "translate-x-0 bg-gradient-to-r from-blue-500 to-blue-700"
-          )}
-      >
-        {isDarkMode ? (
-            <Sun className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
-        ) : (
-            <Moon className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
-        )}
-      </span>
+            <Sun
+                className={cn(
+                    "absolute h-[18px] w-[18px] transition-all duration-500",
+                    isDarkMode ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"
+                )}
+            />
+            <Moon
+                className={cn(
+                    "absolute h-[18px] w-[18px] transition-all duration-500",
+                    isDarkMode ? "rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"
+                )}
+            />
         </button>
     );
 };
